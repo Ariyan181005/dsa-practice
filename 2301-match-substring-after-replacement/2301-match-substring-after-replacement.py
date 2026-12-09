@@ -1,19 +1,10 @@
+from collections import defaultdict
 class Solution:
-    def matchReplacement(self, s: str, sub: str, mappings: List[List[str]]) -> bool:
-        mp = {}
+    def matchReplacement(self, s: str, sub: str, mappings: list[list[str]]) -> bool:
+        d = defaultdict(set)
         for a, b in mappings:
-            if a not in mp:
-                mp[a] = set()
-            mp[a].add(b)
-        n = len(s)
-        m = len(sub)
-        for i in range(n - m + 1):
-            flag = True
-            for j in range(m):
-                if s[i + j] != sub[j]:
-                    if sub[j] not in mp or s[i + j] not in mp[sub[j]]:
-                        flag = False
-                        break
-            if flag:
+            d[a].add(b)
+        for i in range(len(s) - len(sub) + 1):
+            if all(a == b or a in d[b] for a, b in zip(s[i : i + len(sub)], sub)):
                 return True
         return False
