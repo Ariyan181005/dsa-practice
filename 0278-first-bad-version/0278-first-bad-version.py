@@ -1,20 +1,14 @@
-# The isBadVersion API is already defined for you.
-# @param version, an integer
-# @return a bool
-# def isBadVersion(version):
+# The isBadVersion API is already defined.
+# You do not need to implement it.
 
-class Solution(object):
-    def firstBadVersion(self, n):
-        """
-        :type n: int
-        :rtype: int
-        """
-        l = 1
-        r = n
-        while l < r:
-            m = (l + r) // 2
-            if isBadVersion(m):
-                r = m
+class Solution:
+    def firstBadVersion(self, n: int) -> int:
+        lt = 1
+        rt = n
+        while lt < rt:
+            mid = (lt + rt) // 2
+            if isBadVersion(mid):
+                rt = mid
             else:
-                l = m + 1
-        return l
+                lt = mid + 1
+        return lt
